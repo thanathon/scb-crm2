@@ -38,13 +38,24 @@ export default function Navbar() {
             
             {/* Navigation Menu */}
             <div className="hidden md:flex items-center space-x-1 ml-8">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-blue-600 bg-blue-50 hover:bg-blue-100"
-              >
-                Dashboard
-              </Button>
+              <Link href="/dashboard">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-blue-600 bg-blue-50 hover:bg-blue-100"
+                >
+                  Dashboard
+                </Button>
+              </Link>
+              <Link href="/campaigns">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-gray-600 hover:bg-gray-100"
+                >
+                  Campaigns
+                </Button>
+              </Link>
             </div>
           </div>
           
