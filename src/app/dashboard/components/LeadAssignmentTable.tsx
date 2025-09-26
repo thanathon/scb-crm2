@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Icon } from '@/components/ui/Icon'
 import { LeadAssignment } from '../types/dashboard'
 
@@ -15,6 +16,23 @@ interface LeadRowProps {
 }
 
 function LeadRow({ lead, onAction }: LeadRowProps) {
+  const router = useRouter()
+
+  const handleCustomerClick = () => {
+    // Navigate to customer profile page
+    // Map customer names to their actual IDs
+    const customerIdMap: Record<string, string> = {
+      'Anita Desai': 'cust-anita-desai',
+      'Vikram Singh': 'cust-vikram-singh',
+      'Sarah Johnson': 'cust-sarah-johnson',
+      'Rajesh Kumar': 'cust-rajesh-kumar',
+      'Priya Sharma': 'cust-priya-sharma'
+    }
+
+    const customerId = customerIdMap[lead.customer.name] || `cust-${lead.customer.name.toLowerCase().replace(/\s+/g, '-')}`
+    router.push(`/customers/${customerId}`)
+  }
+
   const formatTimeAgo = (date: Date) => {
     const now = new Date()
     const diff = now.getTime() - date.getTime()
@@ -56,15 +74,23 @@ function LeadRow({ lead, onAction }: LeadRowProps) {
       {/* Lead Info */}
       <td className="p-4">
         <div className="flex items-center space-x-3">
-          <img
-            src={lead.customer.avatar}
-            alt={lead.customer.name}
-            className="w-10 h-10 rounded-2xl object-cover"
-          />
-          <div>
-            <p className="font-semibold text-gray-900">{lead.customer.name}</p>
-            <p className="text-sm text-gray-500">{lead.customer.phone}</p>
-          </div>
+          <button
+            onClick={handleCustomerClick}
+            className="flex items-center space-x-3 hover:bg-gray-100 rounded-xl p-2 -m-2 transition-colors group"
+            title={`View ${lead.customer.name}'s profile`}
+          >
+            <img
+              src={lead.customer.avatar}
+              alt={lead.customer.name}
+              className="w-10 h-10 rounded-2xl object-cover group-hover:ring-2 group-hover:ring-purple-200 transition-all"
+            />
+            <div className="text-left">
+              <p className="font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
+                {lead.customer.name}
+              </p>
+              <p className="text-sm text-gray-500">{lead.customer.phone}</p>
+            </div>
+          </button>
         </div>
       </td>
 

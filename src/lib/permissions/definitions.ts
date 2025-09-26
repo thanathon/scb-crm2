@@ -74,6 +74,79 @@ export const PERMISSION_DEFINITIONS: Record<Permission, PermissionMetadata> = {
     isSystemCritical: true,
   },
 
+  // Customer management permissions
+  [Permission.VIEW_CUSTOMERS]: {
+    id: Permission.VIEW_CUSTOMERS,
+    name: 'View Customers',
+    description: 'View customer profiles and information',
+    category: PermissionCategory.CUSTOMER_MANAGEMENT,
+  },
+  [Permission.EDIT_CUSTOMERS]: {
+    id: Permission.EDIT_CUSTOMERS,
+    name: 'Edit Customers',
+    description: 'Modify customer profiles and information',
+    category: PermissionCategory.CUSTOMER_MANAGEMENT,
+  },
+  [Permission.ADD_CUSTOMERS]: {
+    id: Permission.ADD_CUSTOMERS,
+    name: 'Add Customers',
+    description: 'Create new customer profiles',
+    category: PermissionCategory.CUSTOMER_MANAGEMENT,
+  },
+  [Permission.REMOVE_CUSTOMERS]: {
+    id: Permission.REMOVE_CUSTOMERS,
+    name: 'Remove Customers',
+    description: 'Delete customer profiles',
+    category: PermissionCategory.CUSTOMER_MANAGEMENT,
+    isSystemCritical: true,
+  },
+
+  // Lead management permissions
+  [Permission.VIEW_LEADS]: {
+    id: Permission.VIEW_LEADS,
+    name: 'View Leads',
+    description: 'View lead information and status',
+    category: PermissionCategory.LEAD_MANAGEMENT,
+  },
+  [Permission.EDIT_LEADS]: {
+    id: Permission.EDIT_LEADS,
+    name: 'Edit Leads',
+    description: 'Modify lead information and status',
+    category: PermissionCategory.LEAD_MANAGEMENT,
+  },
+  [Permission.ADD_LEADS]: {
+    id: Permission.ADD_LEADS,
+    name: 'Add Leads',
+    description: 'Create new leads',
+    category: PermissionCategory.LEAD_MANAGEMENT,
+  },
+  [Permission.ASSIGN_LEADS]: {
+    id: Permission.ASSIGN_LEADS,
+    name: 'Assign Leads',
+    description: 'Assign leads to agents',
+    category: PermissionCategory.LEAD_MANAGEMENT,
+  },
+
+  // Policy management permissions
+  [Permission.VIEW_POLICIES]: {
+    id: Permission.VIEW_POLICIES,
+    name: 'View Policies',
+    description: 'View policy information and details',
+    category: PermissionCategory.POLICY_MANAGEMENT,
+  },
+  [Permission.EDIT_POLICIES]: {
+    id: Permission.EDIT_POLICIES,
+    name: 'Edit Policies',
+    description: 'Modify policy information and details',
+    category: PermissionCategory.POLICY_MANAGEMENT,
+  },
+  [Permission.ADD_POLICIES]: {
+    id: Permission.ADD_POLICIES,
+    name: 'Add Policies',
+    description: 'Create new policies',
+    category: PermissionCategory.POLICY_MANAGEMENT,
+  },
+
   // System administration permissions
   [Permission.VIEW_SYSTEM_LOGS]: {
     id: Permission.VIEW_SYSTEM_LOGS,
@@ -143,6 +216,11 @@ export const DEFAULT_ROLES: Omit<Role, 'createdAt' | 'updatedAt'>[] = [
     description: 'Standard user with basic access',
     permissions: [
       Permission.VIEW_DASHBOARD,
+      Permission.VIEW_CUSTOMERS,
+      Permission.EDIT_CUSTOMERS,
+      Permission.VIEW_LEADS,
+      Permission.EDIT_LEADS,
+      Permission.VIEW_POLICIES,
       Permission.ACCESS_API,
     ],
     isSystemRole: true,

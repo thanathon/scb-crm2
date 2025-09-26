@@ -153,3 +153,176 @@ export interface SessionPayload {
   expiresAt: Date
   [key: string]: unknown // Add index signature for JWT compatibility
 }
+
+/**
+ * Customer Profile Data Models
+ */
+export interface Customer {
+  id: string
+  name: string
+  email: string
+  phone: string
+  dateOfBirth: Date
+  age: number
+  avatar?: string
+  address: {
+    street: string
+    city: string
+    state: string
+    zipCode: string
+    country: string
+  }
+  demographics: {
+    gender: 'male' | 'female' | 'other'
+    maritalStatus: 'single' | 'married' | 'divorced' | 'widowed'
+    occupation: string
+    annualIncome: number
+  }
+  preferences: {
+    communicationChannel: 'email' | 'phone' | 'sms' | 'whatsapp'
+    language: string
+    timezone: string
+  }
+  status: 'active' | 'inactive' | 'prospect'
+  assignedAgent: string
+  createdAt: Date
+  updatedAt: Date
+  lastContactDate?: Date
+  tags: string[]
+  notes: string
+}
+
+export interface Policy {
+  id: string
+  customerId: string
+  productId: string
+  productName: string
+  productType: 'life' | 'health' | 'auto' | 'home' | 'travel' | 'business'
+  policyNumber: string
+  premium: {
+    amount: number
+    frequency: 'monthly' | 'quarterly' | 'annually'
+    currency: string
+  }
+  coverage: {
+    amount: number
+    deductible?: number
+    benefits: string[]
+    exclusions: string[]
+  }
+  status: 'active' | 'expired' | 'cancelled' | 'pending'
+  startDate: Date
+  endDate: Date
+  renewalDate: Date
+  lastPaymentDate?: Date
+  nextPaymentDue?: Date
+  claims: PolicyClaim[]
+  documents: PolicyDocument[]
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface PolicyClaim {
+  id: string
+  policyId: string
+  claimNumber: string
+  type: string
+  amount: number
+  status: 'pending' | 'approved' | 'rejected' | 'paid'
+  dateSubmitted: Date
+  dateReported: Date
+  dateResolved?: Date
+  description: string
+}
+
+export interface PolicyDocument {
+  id: string
+  policyId: string
+  name: string
+  type: string
+  url: string
+  uploadedAt: Date
+}
+
+export interface CustomerActivity {
+  id: string
+  customerId: string
+  leadId?: string
+  type: 'call' | 'email' | 'meeting' | 'sms' | 'whatsapp' | 'claim' | 'payment' | 'renewal' | 'quote'
+  channel: 'phone' | 'email' | 'in-person' | 'video-call' | 'chat' | 'system'
+  subject: string
+  description: string
+  outcome?: 'successful' | 'no-answer' | 'callback-requested' | 'follow-up-needed' | 'completed'
+  priority: 'low' | 'medium' | 'high' | 'urgent'
+  status: 'scheduled' | 'completed' | 'cancelled' | 'no-show'
+  scheduledAt?: Date
+  completedAt?: Date
+  duration?: number // in minutes
+  participants: string[] // user IDs
+  attachments: ActivityAttachment[]
+  followUpRequired: boolean
+  followUpDate?: Date
+  createdBy: string
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface ActivityAttachment {
+  id: string
+  name: string
+  type: string
+  url: string
+  size: number
+}
+
+export interface ProductRecommendation {
+  id: string
+  customerId: string
+  productId: string
+  productName: string
+  productType: string
+  recommendationScore: number // 0-100
+  confidence: number // 0-100, alias for recommendationScore
+  reason: string
+  benefits: string[]
+  estimatedPremium: {
+    amount: number
+    frequency: string
+    currency: string
+  }
+  priority: 'low' | 'medium' | 'high'
+  status: 'pending' | 'presented' | 'accepted' | 'rejected' | 'expired'
+  validUntil: Date
+  createdBy: string
+  createdAt: Date
+  updatedAt: Date
+  presentedAt?: Date
+  responseAt?: Date
+  notes?: string
+}
+
+export interface CustomerProfileResponse {
+  customer: Customer
+  policies: Policy[]
+  financialSummary: {
+    totalPremiumPaid: number
+    totalCoverage: number
+    activePolicies: number
+    pendingClaims: number
+    outstandingPayments: number
+    nextRenewal?: {
+      policyId: string
+      date: Date
+      amount: number
+    }
+  }
+  recentActivities: CustomerActivity[]
+  upcomingActivities: CustomerActivity[]
+  recommendations: ProductRecommendation[]
+  metrics: {
+    customerLifetimeValue: number
+    riskScore: number
+    satisfactionScore?: number
+    lastContactDays: number
+  }
+}

@@ -473,7 +473,7 @@ export function FinancialSummaryCards({ summary }: { summary: any }) {
     {
       title: 'Total Premium Paid',
       value: formatCurrency(summary.totalPremiumPaid),
-      icon: 'rupee-sign',
+      icon: 'dollar-sign',
       gradient: 'from-green-500 to-emerald-600',
       change: '+8%',
       changeType: 'positive'

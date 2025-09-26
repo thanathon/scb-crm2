@@ -143,39 +143,7 @@ export function generateCSRFMetaTags(csrfToken: string): string {
 }
 
 /**
- * Client-side CSRF token helper (for use in frontend)
+ * Note: Client-side CSRF helper has been moved to csrf-client.ts
+ * to avoid server-side dependencies being loaded on the client.
+ * Import CSRFClientHelper from '@/lib/security/csrf-client' instead.
  */
-export const CSRFClientHelper = {
-  /**
-   * Get CSRF token from meta tag
-   */
-  getTokenFromMeta(): string | null {
-    if (typeof document === 'undefined') return null
-
-    const metaTag = document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement
-    return metaTag?.content || null
-  },
-
-  /**
-   * Add CSRF token to fetch headers
-   */
-  addTokenToHeaders(headers: HeadersInit = {}): HeadersInit {
-    const token = this.getTokenFromMeta()
-    if (!token) return headers
-
-    return {
-      ...headers,
-      'X-CSRF-Token': token,
-    }
-  },
-
-  /**
-   * Create fetch options with CSRF protection
-   */
-  createFetchOptions(options: RequestInit = {}): RequestInit {
-    return {
-      ...options,
-      headers: this.addTokenToHeaders(options.headers),
-    }
-  },
-}

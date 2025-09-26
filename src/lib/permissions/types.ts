@@ -33,6 +33,23 @@ export enum Permission {
   MANAGE_SECURITY_SETTINGS = 'manage_security_settings',
   FORCE_LOGOUT_USERS = 'force_logout_users',
 
+  // Customer management permissions
+  VIEW_CUSTOMERS = 'view_customers',
+  EDIT_CUSTOMERS = 'edit_customers',
+  ADD_CUSTOMERS = 'add_customers',
+  REMOVE_CUSTOMERS = 'remove_customers',
+
+  // Lead management permissions
+  VIEW_LEADS = 'view_leads',
+  EDIT_LEADS = 'edit_leads',
+  ADD_LEADS = 'add_leads',
+  ASSIGN_LEADS = 'assign_leads',
+
+  // Policy management permissions
+  VIEW_POLICIES = 'view_policies',
+  EDIT_POLICIES = 'edit_policies',
+  ADD_POLICIES = 'add_policies',
+
   // API permissions
   ACCESS_API = 'access_api',
   ADMIN_API_ACCESS = 'admin_api_access',
@@ -45,6 +62,9 @@ export enum PermissionCategory {
   DASHBOARD = 'dashboard',
   USER_MANAGEMENT = 'user_management',
   ROLE_MANAGEMENT = 'role_management',
+  CUSTOMER_MANAGEMENT = 'customer_management',
+  LEAD_MANAGEMENT = 'lead_management',
+  POLICY_MANAGEMENT = 'policy_management',
   SYSTEM_ADMIN = 'system_admin',
   SECURITY = 'security',
   API = 'api',

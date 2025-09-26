@@ -47,7 +47,20 @@ import {
   faCalendar,
   faRobot,
   faComment,
-  faPaperPlane
+  faPaperPlane,
+  faEdit,
+  faChevronLeft,
+  faEllipsisVertical,
+  faRotateRight,
+  faArrowLeft,
+  faUserSlash,
+  faLightbulb,
+  faCalendarDays,
+  faMessage,
+  faVideo,
+  faShieldHalved,
+  faCalendarPlus,
+  faXmark
 } from '@fortawesome/free-solid-svg-icons'
 import { cn } from '@/lib/utils'
 
@@ -81,7 +94,7 @@ const iconMap = {
   'code': faCode,
   'cog': faCog,
   'shield': faShield,
-  'shield-halved': faShield, // Using shield as fallback
+  'shield-halved': faShieldHalved,
   'shield-heart': faShield, // Using shield as fallback
   'palette': faPalette,
   'rocket': faRocket,
@@ -106,14 +119,25 @@ const iconMap = {
   'file-invoice': faFileInvoice,
   'file-invoice-dollar': faFileInvoice, // Using file-invoice as fallback
   'user-plus': faUserPlus,
-  'calendar-plus': faCalendar, // Using calendar as fallback
+  'calendar-plus': faCalendarPlus,
+  'calendar-days': faCalendarDays,
   'arrow-right': faArrowRight,
+  'arrow-left': faArrowLeft,
+  'chevron-left': faChevronLeft,
   'heart-pulse': faHeart, // Using heart as fallback
   'car': faCar,
   'question-circle': faQuestionCircle,
   'robot': faRobot,
   'comment': faComment,
   'paper-plane': faPaperPlane,
+  'pen': faEdit,
+  'ellipsis-vertical': faEllipsisVertical,
+  'refresh': faRotateRight,
+  'user-slash': faUserSlash,
+  'lightbulb': faLightbulb,
+  'message': faMessage,
+  'video': faVideo,
+  'x': faXmark,
 } as const
 
 export type IconName = keyof typeof iconMap

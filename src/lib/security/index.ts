@@ -42,5 +42,7 @@ export {
   createCSRFProtectedResponse,
   withCSRFProtection,
   generateCSRFMetaTags,
-  CSRFClientHelper,
 } from './csrf-protection'
+
+// Client-side CSRF helper
+export { CSRFClientHelper } from './csrf-client'
