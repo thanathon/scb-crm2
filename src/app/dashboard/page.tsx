@@ -16,6 +16,7 @@ import CampaignCards from './components/CampaignCards'
 import RecentActivities from './components/RecentActivities'
 import QuickActions from './components/QuickActions'
 import TopPerformers from './components/TopPerformers'
+import ChatAssistant from './components/ChatAssistant'
 
 // Hooks and Services
 import { useDashboardData } from './hooks/useDashboardData'
@@ -128,6 +129,9 @@ export default function DashboardPage() {
           <TopPerformers />
         </main>
       </div>
+
+      {/* Chat Assistant */}
+      <ChatAssistant />
     </div>
   )
 }

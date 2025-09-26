@@ -36,9 +36,9 @@ export class DashboardService {
       premiumGenerated: {
         id: 'premium-generated',
         title: 'Premium Generated',
-        value: '₹2.4M',
+        value: '฿2.4M',
         subtitle: 'This month',
-        icon: 'rupee-sign',
+        icon: 'dollar-sign',
         iconColor: 'text-blue-600',
         iconBgColor: 'bg-blue-100',
         trend: {
@@ -92,7 +92,7 @@ export class DashboardService {
         metadata: {
           customerName: 'Sarah Johnson',
           policyNumber: 'LI-2024-001',
-          premium: '₹45,000',
+          premium: '฿45,000',
           daysRemaining: 3
         },
         actions: [
@@ -197,7 +197,7 @@ export class DashboardService {
         description: 'Awaiting KYC documents from Rajesh Kumar for motor insurance',
         metadata: {
           customerName: 'Rajesh Kumar',
-          premium: '₹25,000'
+          premium: '฿25,000'
         },
         actions: [
           {
@@ -418,10 +418,10 @@ export class DashboardService {
         id: '1',
         type: 'policy-sold',
         title: 'Policy Sold',
-        description: 'Health insurance policy sold to Anita Desai for ₹45,000 annual premium',
+        description: 'Health insurance policy sold to Anita Desai for ฿45,000 annual premium',
         metadata: {
           policyNumber: 'HI-2024-156',
-          amount: '+₹45,000'
+          amount: '+฿45,000'
         },
         timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
         icon: 'handshake',
@@ -448,7 +448,7 @@ export class DashboardService {
         description: 'Generated comprehensive health insurance quote for Meera Patel',
         metadata: {
           quoteNumber: 'Q-2024-789',
-          amount: '₹38,500/year'
+          amount: '฿38,500/year'
         },
         timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000), // 6 hours ago
         icon: 'file-invoice',
@@ -473,10 +473,10 @@ export class DashboardService {
 
   private static getMonthlyTarget(): MonthlyTarget {
     return {
-      current: 2400000, // ₹2.4M
-      target: 3500000,  // ₹3.5M
+      current: 2400000, // ฿2.4M
+      target: 3500000,  // ฿3.5M
       percentage: 68,
-      currency: '₹'
+      currency: '฿'
     }
   }
 

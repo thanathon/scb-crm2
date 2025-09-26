@@ -86,7 +86,7 @@ function ChartPlaceholder({
               {type === 'line' && timeRange && (
                 <div className="flex space-x-4">
                   {timeRange.slice(0, 3).map((month, index) => (
-                    <span key={month}>{month}: ₹{(data[index] / 1000000).toFixed(1)}M</span>
+                    <span key={month}>{month}: ฿{(data[index] / 1000000).toFixed(1)}M</span>
                   ))}
                 </div>
               )}

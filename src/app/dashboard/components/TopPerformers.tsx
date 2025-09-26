@@ -32,7 +32,7 @@ const topProducts: Product[] = [
     iconColor: 'text-white',
     iconBgColor: 'bg-green-600',
     policiesSold: 23,
-    premium: '₹1.2M',
+    premium: '฿1.2M',
     gradientFrom: 'from-green-50',
     gradientTo: 'to-green-100'
   },
@@ -43,7 +43,7 @@ const topProducts: Product[] = [
     iconColor: 'text-white',
     iconBgColor: 'bg-blue-600',
     policiesSold: 18,
-    premium: '₹850K',
+    premium: '฿850K',
     gradientFrom: 'from-blue-50',
     gradientTo: 'to-blue-100'
   },
@@ -54,7 +54,7 @@ const topProducts: Product[] = [
     iconColor: 'text-white',
     iconBgColor: 'bg-purple-600',
     policiesSold: 6,
-    premium: '₹380K',
+    premium: '฿380K',
     gradientFrom: 'from-purple-50',
     gradientTo: 'to-purple-100'
   }
@@ -66,7 +66,7 @@ const upcomingRenewals: Renewal[] = [
     customerName: 'Sarah Johnson',
     avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg',
     policyType: 'Life Insurance Policy',
-    premium: '₹45,000',
+    premium: '฿45,000',
     daysRemaining: 3,
     urgency: 'high'
   },
@@ -75,7 +75,7 @@ const upcomingRenewals: Renewal[] = [
     customerName: 'Michael Chen',
     avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-8.jpg',
     policyType: 'Health Insurance Policy',
-    premium: '₹32,000',
+    premium: '฿32,000',
     daysRemaining: 7,
     urgency: 'medium'
   },
@@ -84,7 +84,7 @@ const upcomingRenewals: Renewal[] = [
     customerName: 'Priya Sharma',
     avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-7.jpg',
     policyType: 'Motor Insurance Policy',
-    premium: '₹28,500',
+    premium: '฿28,500',
     daysRemaining: 14,
     urgency: 'low'
   }

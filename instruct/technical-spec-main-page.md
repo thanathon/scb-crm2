@@ -56,7 +56,7 @@ interface MetricCard {
 
 **Cards Required**:
 1. Policies Sold (47, +12%, green trend)
-2. Premium Generated (₹2.4M, +8%, blue trend)
+2. Premium Generated (฿2.4M, +8%, blue trend)
 3. Conversion Rate (68%, +5%, purple trend)
 4. Active Leads (124, -3%, red trend)
 
@@ -323,7 +323,7 @@ const salesChartConfig: Highcharts.Options = {
   chart: { type: 'line', height: 256 },
   title: { text: null },
   xAxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] },
-  yAxis: { title: { text: 'Premium (₹)' } },
+  yAxis: { title: { text: 'Premium (฿)' } },
   series: [{
     name: 'Premium Generated',
     data: [1800000, 2100000, 1950000, 2300000, 2150000, 2400000],
@@ -452,11 +452,11 @@ export const dashboardTexts = {
 
 ### 17.2 Currency & Number Formatting
 ```typescript
-// Utility for Indian Rupee formatting
+// Utility for Thai Baht formatting
 export const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('en-IN', {
+  return new Intl.NumberFormat('th-TH', {
     style: 'currency',
-    currency: 'INR',
+    currency: 'THB',
     minimumFractionDigits: 0
   }).format(amount)
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { 
+import {
   faChevronDown,
   faSignOutAlt,
   faCheck,
@@ -17,7 +17,37 @@ import {
   faUser,
   faShield,
   faPalette,
-  faRocket
+  faRocket,
+  faBars,
+  faTimes,
+  faPlus,
+  faUpload,
+  faSearch,
+  faBell,
+  faChartLine,
+  faUsers,
+  faClipboard,
+  faBullhorn,
+  faChartBar,
+  faTrophy,
+  faDollarSign,
+  faPercent,
+  faClock,
+  faCake,
+  faPhone,
+  faExclamationTriangle,
+  faHandshake,
+  faFileInvoice,
+  faUserPlus,
+  faArrowRight,
+  faHeart,
+  faCar,
+  faQuestionCircle,
+  faChartPie,
+  faCalendar,
+  faRobot,
+  faComment,
+  faPaperPlane
 } from '@fortawesome/free-solid-svg-icons'
 import { cn } from '@/lib/utils'
 
@@ -26,27 +56,64 @@ const iconMap = {
   // Navigation & UI
   'chevron-down': faChevronDown,
   'sign-out': faSignOutAlt,
+  'sign-out-alt': faSignOutAlt,
   'sign-in': faSignInAlt,
   'user': faUser,
-  
+  'bars': faBars,
+  'times': faTimes,
+
   // Form & Input
   'envelope': faEnvelope,
   'lock': faLock,
   'eye': faEye,
   'eye-slash': faEyeSlash,
-  
+  'search': faSearch,
+
   // Status & Feedback
   'check': faCheck,
   'check-circle': faCheckCircle,
   'spinner': faSpinner,
-  
+  'bell': faBell,
+  'exclamation-triangle': faExclamationTriangle,
+
   // Features & Content
   'list': faList,
   'code': faCode,
   'cog': faCog,
   'shield': faShield,
+  'shield-halved': faShield, // Using shield as fallback
+  'shield-heart': faShield, // Using shield as fallback
   'palette': faPalette,
   'rocket': faRocket,
+  'plus': faPlus,
+  'file-import': faUpload, // Using upload as fallback
+
+  // Dashboard specific
+  'chart-line': faChartLine,
+  'chart-bar': faChartBar,
+  'chart-pie': faChartPie,
+  'users': faUsers,
+  'user-tie': faUser, // Using user as fallback
+  'clipboard-list': faClipboard, // Using clipboard as fallback
+  'bullhorn': faBullhorn,
+  'trophy': faTrophy,
+  'dollar-sign': faDollarSign,
+  'percentage': faPercent, // Using percent as fallback
+  'clock': faClock,
+  'birthday-cake': faCake, // Using cake as fallback
+  'phone': faPhone,
+  'handshake': faHandshake,
+  'file-invoice': faFileInvoice,
+  'file-invoice-dollar': faFileInvoice, // Using file-invoice as fallback
+  'user-plus': faUserPlus,
+  'calendar-plus': faCalendar, // Using calendar as fallback
+  'arrow-right': faArrowRight,
+  'heart-pulse': faHeart, // Using heart as fallback
+  'car': faCar,
+  'question-circle': faQuestionCircle,
+  'robot': faRobot,
+  'comment': faComment,
+  'paper-plane': faPaperPlane,
 } as const
 
 export type IconName = keyof typeof iconMap
