@@ -1,0 +1,1172 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "purple": {
+          "50": "#faf7ff",
+          "100": "#f3edff",
+          "200": "#e9dcff",
+          "300": "#d6bfff",
+          "400": "#bc95ff",
+          "500": "#a06cff",
+          "600": "#8b45ff",
+          "700": "#7c2eff",
+          "800": "#6b1fff",
+          "900": "#5a15e8"
+        }
+      },
+      "fontFamily": {}
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+<header id="header" class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+    <div class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900">SCBx Insurance CRM</h1>
+                    <p class="text-xs text-gray-500">Customer Profile</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl hover:bg-purple-200 transition-colors">
+                    <i class="fa-solid fa-plus mr-2"></i>
+                    New Lead
+                </button>
+                <button class="flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl hover:bg-gray-200 transition-colors">
+                    <i class="fa-solid fa-file-import mr-2"></i>
+                    Import Leads
+                </button>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-2 bg-gray-100 rounded-2xl px-4 py-2">
+                <i class="fa-solid fa-search text-gray-400"></i>
+                <input type="text" placeholder="Search customers, leads..." class="bg-transparent border-none outline-none w-64 text-sm">
+            </div>
+            <button class="relative p-2 text-gray-600 hover:text-purple-600 transition-colors">
+                <i class="fa-solid fa-bell text-lg"></i>
+                <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+            </button>
+            <div class="flex items-center space-x-3">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Agent" class="w-10 h-10 rounded-2xl">
+                <div>
+                    <p class="text-sm font-semibold text-gray-900">John Anderson</p>
+                    <p class="text-xs text-gray-500">Senior Agent</p>
+                </div>
+                <i class="fa-solid fa-chevron-down text-gray-400"></i>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="flex">
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 h-screen sticky top-16 overflow-y-auto">
+        <nav class="p-4 space-y-2">
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-users"></i>
+                <span>Leads</span>
+                <span class="ml-auto bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded-full">24</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 bg-purple-50 text-purple-700 rounded-2xl cursor-pointer">
+                <i class="fa-solid fa-user-tie"></i>
+                <span class="font-medium">Customers</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Policies</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Campaigns</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span>Reports</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-cog"></i>
+                <span>Settings</span>
+            </span>
+        </nav>
+        
+        <div class="p-4 mt-8">
+            <div class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl p-4 text-white">
+                <h3 class="font-semibold mb-2">Monthly Target</h3>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm opacity-90">Progress</span>
+                    <span class="text-sm font-semibold">68%</span>
+                </div>
+                <div class="w-full bg-purple-400 rounded-full h-2 mb-3">
+                    <div class="bg-white h-2 rounded-full" style="width: 68%"></div>
+                </div>
+                <p class="text-xs opacity-90">₹2.4M / ₹3.5M target</p>
+            </div>
+        </div>
+    </aside>
+
+    <main id="main-content" class="flex-1 bg-gray-50">
+        <section id="customer-header" class="bg-white border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-purple-600 transition-colors">
+                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                    </button>
+                    <div class="flex items-center space-x-4">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="Customer" class="w-16 h-16 rounded-2xl">
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">Sarah Johnson</h1>
+                            <div class="flex items-center space-x-4 mt-1">
+                                <span class="text-gray-600">sarah.johnson@email.com</span>
+                                <span class="text-gray-600">+91 98765 43210</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Active Customer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl hover:bg-purple-200 transition-colors">
+                        <i class="fa-solid fa-pen mr-2"></i>
+                        Edit Profile
+                    </button>
+                    <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-2xl hover:bg-blue-200 transition-colors">
+                        <i class="fa-solid fa-file-invoice mr-2"></i>
+                        Generate Quote
+                    </button>
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-2xl hover:bg-green-700 transition-colors">
+                        <i class="fa-solid fa-phone mr-2"></i>
+                        Contact
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div id="customer-basic-info" class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Basic Information</h3>
+                        <button class="text-purple-600 hover:text-purple-700">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Full Name</label>
+                            <p class="text-gray-900 font-medium">Sarah Elizabeth Johnson</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Date of Birth</label>
+                            <p class="text-gray-900 font-medium">March 15, 1985</p>
+                            <div class="flex items-center mt-1">
+                                <i class="fa-solid fa-birthday-cake text-purple-600 mr-2"></i>
+                                <span class="text-sm text-purple-600 font-medium">Birthday in 3 days!</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Gender</label>
+                            <p class="text-gray-900 font-medium">Female</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Occupation</label>
+                            <p class="text-gray-900 font-medium">Software Engineer</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Annual Income</label>
+                            <p class="text-gray-900 font-medium">₹12,00,000</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Marital Status</label>
+                            <p class="text-gray-900 font-medium">Married</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-500">Address</label>
+                            <p class="text-gray-900 font-medium">123 Tech Park, Whitefield<br>Bangalore, Karnataka 560066</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Contact Preferences</h3>
+                        <button class="text-purple-600 hover:text-purple-700">
+                            <i class="fa-solid fa-cog"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-envelope text-blue-600"></i>
+                                <span class="text-gray-900">Email</span>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Preferred</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-phone text-green-600"></i>
+                                <span class="text-gray-900">Phone Call</span>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">Evening Only</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-comment-sms text-purple-600"></i>
+                                <span class="text-gray-900">SMS</span>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Allowed</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-brands fa-whatsapp text-green-600"></i>
+                                <span class="text-gray-900">WhatsApp</span>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Preferred</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Family Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-2xl">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="Spouse" class="w-10 h-10 rounded-2xl">
+                                <div>
+                                    <p class="font-semibold text-gray-900">Michael Johnson</p>
+                                    <p class="text-sm text-gray-600">Spouse • Age 40</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Insured</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-2xl">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-200 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-child text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">Emma Johnson</p>
+                                    <p class="text-sm text-gray-600">Daughter • Age 8</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Covered</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-2xl">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-200 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-child text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900">James Johnson</p>
+                                    <p class="text-sm text-gray-600">Son • Age 5</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Covered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="customer-financial-policies" class="lg:col-span-2 space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Financial Overview</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl text-sm font-medium">View Details</button>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">Export</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 bg-green-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-rupee-sign text-white"></i>
+                                </div>
+                                <span class="text-green-600 text-sm font-semibold">+8%</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">₹2.4L</h4>
+                            <p class="text-sm text-gray-600">Total Premium Paid</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved text-white"></i>
+                                </div>
+                                <span class="text-blue-600 text-sm font-semibold">Active</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">4</h4>
+                            <p class="text-sm text-gray-600">Active Policies</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 bg-purple-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-file-invoice text-white"></i>
+                                </div>
+                                <span class="text-purple-600 text-sm font-semibold">2 Pending</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">₹45K</h4>
+                            <p class="text-sm text-gray-600">Outstanding Premium</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 bg-orange-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-handshake text-white"></i>
+                                </div>
+                                <span class="text-orange-600 text-sm font-semibold">Processed</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">2</h4>
+                            <p class="text-sm text-gray-600">Claims Settled</p>
+                        </div>
+                    </div>
+                    <div id="premium-chart" class="h-64"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Current Policies</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Add Policy</button>
+                            <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">Filter</button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="border border-red-200 bg-red-50 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-red-600 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-shield-heart text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold text-gray-900">Term Life Insurance</h4>
+                                        <p class="text-sm text-gray-600">Policy: LI-2024-001</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="px-3 py-1 bg-red-600 text-white rounded-full text-xs font-medium">Renewal Due</span>
+                                    <p class="text-sm text-gray-600 mt-1">Expires: March 18, 2024</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Coverage Amount</p>
+                                    <p class="font-semibold text-gray-900">₹50,00,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Annual Premium</p>
+                                    <p class="font-semibold text-gray-900">₹45,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Premium Mode</p>
+                                    <p class="font-semibold text-gray-900">Annual</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Agent</p>
+                                    <p class="font-semibold text-gray-900">John Anderson</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3 mt-4">
+                                <button class="px-4 py-2 bg-red-600 text-white rounded-2xl text-sm font-medium">Renew Now</button>
+                                <button class="px-4 py-2 bg-white border border-red-200 text-red-600 rounded-2xl text-sm font-medium">Contact Customer</button>
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-green-200 bg-green-50 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-green-600 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-heart-pulse text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold text-gray-900">Family Health Insurance</h4>
+                                        <p class="text-sm text-gray-600">Policy: HI-2024-156</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="px-3 py-1 bg-green-600 text-white rounded-full text-xs font-medium">Active</span>
+                                    <p class="text-sm text-gray-600 mt-1">Valid until: Aug 15, 2024</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Coverage Amount</p>
+                                    <p class="font-semibold text-gray-900">₹10,00,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Annual Premium</p>
+                                    <p class="font-semibold text-gray-900">₹52,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Members Covered</p>
+                                    <p class="font-semibold text-gray-900">4 (Family)</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Agent</p>
+                                    <p class="font-semibold text-gray-900">John Anderson</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3 mt-4">
+                                <button class="px-4 py-2 bg-green-600 text-white rounded-2xl text-sm font-medium">Make Claim</button>
+                                <button class="px-4 py-2 bg-white border border-green-200 text-green-600 rounded-2xl text-sm font-medium">Add Member</button>
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-blue-200 bg-blue-50 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-car text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold text-gray-900">Motor Insurance</h4>
+                                        <p class="text-sm text-gray-600">Policy: MI-2024-089</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="px-3 py-1 bg-blue-600 text-white rounded-full text-xs font-medium">Active</span>
+                                    <p class="text-sm text-gray-600 mt-1">Valid until: Dec 10, 2024</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Vehicle</p>
+                                    <p class="font-semibold text-gray-900">Honda City 2022</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Annual Premium</p>
+                                    <p class="font-semibold text-gray-900">₹28,500</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Coverage Type</p>
+                                    <p class="font-semibold text-gray-900">Comprehensive</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Agent</p>
+                                    <p class="font-semibold text-gray-900">John Anderson</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3 mt-4">
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-2xl text-sm font-medium">Make Claim</button>
+                                <button class="px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-2xl text-sm font-medium">Update Vehicle</button>
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-purple-200 bg-purple-50 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-purple-600 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-plane text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-semibold text-gray-900">Travel Insurance</h4>
+                                        <p class="text-sm text-gray-600">Policy: TI-2024-234</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="px-3 py-1 bg-purple-600 text-white rounded-full text-xs font-medium">Active</span>
+                                    <p class="text-sm text-gray-600 mt-1">Valid until: Jun 30, 2024</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Coverage Amount</p>
+                                    <p class="font-semibold text-gray-900">₹5,00,000</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Premium</p>
+                                    <p class="font-semibold text-gray-900">₹3,500</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Coverage Type</p>
+                                    <p class="font-semibold text-gray-900">International</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Agent</p>
+                                    <p class="font-semibold text-gray-900">John Anderson</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3 mt-4">
+                                <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Extend Policy</button>
+                                <button class="px-4 py-2 bg-white border border-purple-200 text-purple-600 rounded-2xl text-sm font-medium">Make Claim</button>
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Activity Timeline</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl text-sm font-medium">Add Activity</button>
+                            <select class="text-sm border border-gray-200 rounded-xl px-3 py-2">
+                                <option>All Activities</option>
+                                <option>Calls</option>
+                                <option>Emails</option>
+                                <option>Meetings</option>
+                                <option>Claims</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-2xl">
+                            <div class="w-10 h-10 bg-green-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-handshake text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-900">Policy Renewal Completed</h4>
+                                    <span class="text-sm text-gray-500">Today, 10:30 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Health insurance policy renewed successfully for family coverage</p>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Policy: HI-2024-156</span>
+                                    <span class="text-xs text-green-600 font-medium">+₹52,000 Premium</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-blue-50 rounded-2xl">
+                            <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-900">Follow-up Call Scheduled</h4>
+                                    <span class="text-sm text-gray-500">Yesterday, 3:45 PM</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Discussed upcoming life insurance renewal and cross-selling opportunities</p>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Duration: 15 minutes</span>
+                                    <span class="text-xs text-blue-600 font-medium">Next call: March 20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-yellow-50 rounded-2xl">
+                            <div class="w-10 h-10 bg-yellow-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-birthday-cake text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-900">Birthday Wishes Sent</h4>
+                                    <span class="text-sm text-gray-500">March 15, 9:00 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Personal birthday message sent with special insurance offers</p>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">WhatsApp Message</span>
+                                    <span class="text-xs text-yellow-600 font-medium">Customer responded positively</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-purple-50 rounded-2xl">
+                            <div class="w-10 h-10 bg-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-file-invoice text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-900">Quote Generated</h4>
+                                    <span class="text-sm text-gray-500">March 10, 2:15 PM</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Generated comprehensive travel insurance quote for Europe trip</p>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Quote: Q-2024-789</span>
+                                    <span class="text-xs text-purple-600 font-medium">₹3,500 Premium</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-orange-50 rounded-2xl">
+                            <div class="w-10 h-10 bg-orange-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clipboard-check text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-900">Claim Processed</h4>
+                                    <span class="text-sm text-gray-500">March 5, 11:20 AM</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Health insurance claim for hospitalization processed and approved</p>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs">Claim: CL-2024-045</span>
+                                    <span class="text-xs text-orange-600 font-medium">₹1,25,000 Settled</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-gray-50 rounded-2xl">
+                            <div class="w-10 h-10 bg-gray-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-envelope text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-900">Policy Documents Sent</h4>
+                                    <span class="text-sm text-gray-500">February 28, 4:30 PM</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2">Digital policy documents emailed for motor insurance policy</p>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Email Sent</span>
+                                    <span class="text-xs text-gray-600 font-medium">Documents downloaded</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button class="text-purple-600 text-sm font-medium hover:text-purple-700">Load More Activities</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Contact History Log</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl text-sm font-medium">Export Log</button>
+                            <select class="text-sm border border-gray-200 rounded-xl px-3 py-2">
+                                <option>All Channels</option>
+                                <option>Phone</option>
+                                <option>Email</option>
+                                <option>WhatsApp</option>
+                                <option>In-Person</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 rounded-xl">
+                                <tr>
+                                    <th class="text-left p-4 text-sm font-semibold text-gray-700">Date &amp; Time</th>
+                                    <th class="text-left p-4 text-sm font-semibold text-gray-700">Channel</th>
+                                    <th class="text-left p-4 text-sm font-semibold text-gray-700">Purpose</th>
+                                    <th class="text-left p-4 text-sm font-semibold text-gray-700">Duration</th>
+                                    <th class="text-left p-4 text-sm font-semibold text-gray-700">Outcome</th>
+                                    <th class="text-left p-4 text-sm font-semibold text-gray-700">Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="space-y-2">
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-4">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Mar 12, 2024</p>
+                                            <p class="text-sm text-gray-500">10:30 AM</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                                            <i class="fa-solid fa-phone mr-1"></i>Phone Call
+                                        </span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">Policy Renewal</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">15 min</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Successful</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-600">Customer agreed to renew health insurance. Premium payment scheduled.</p>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-4">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Mar 10, 2024</p>
+                                            <p class="text-sm text-gray-500">2:15 PM</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
+                                            <i class="fa-solid fa-envelope mr-1"></i>Email
+                                        </span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">Quote Request</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">-</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Quote Sent</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-600">Travel insurance quote generated and emailed. Customer reviewing options.</p>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-4">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Mar 8, 2024</p>
+                                            <p class="text-sm text-gray-500">11:45 AM</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                                            <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                                        </span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">Claim Update</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">-</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Information Provided</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-600">Provided claim status update. Customer satisfied with processing time.</p>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-4">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Mar 5, 2024</p>
+                                            <p class="text-sm text-gray-500">4:20 PM</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">
+                                            <i class="fa-solid fa-users mr-1"></i>In-Person
+                                        </span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">Claim Documentation</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">45 min</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Documents Collected</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-600">Customer visited office to submit claim documents. All paperwork completed.</p>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="p-4">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Feb 28, 2024</p>
+                                            <p class="text-sm text-gray-500">9:30 AM</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                                            <i class="fa-solid fa-phone mr-1"></i>Phone Call
+                                        </span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">Follow-up</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-900">8 min</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">Callback Scheduled</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="text-sm text-gray-600">Brief check-in call. Customer requested callback for detailed discussion.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex items-center justify-between mt-6">
+                        <p class="text-sm text-gray-600">Showing 5 of 23 contact records</p>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">Previous</button>
+                            <button class="px-3 py-2 bg-purple-600 text-white rounded-xl text-sm">1</button>
+                            <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">2</button>
+                            <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">3</button>
+                            <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Product Recommendations</h3>
+                        <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Generate New Recommendations</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-purple-200 bg-purple-50 rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-home text-white text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 bg-purple-600 text-white rounded-full text-xs font-medium">Highly Recommended</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Home Insurance</h4>
+                            <p class="text-sm text-gray-600 mb-4">Protect your home and belongings with comprehensive coverage</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Coverage Amount:</span>
+                                    <span class="font-semibold">₹75,00,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Estimated Premium:</span>
+                                    <span class="font-semibold text-purple-600">₹18,500/year</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Match Score:</span>
+                                    <span class="font-semibold text-green-600">95%</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <h5 class="font-medium text-gray-900 mb-2">Why Recommended:</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Recently purchased new home</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>High-value property in premium location</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Existing customer with good payment history</li>
+                                </ul>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Generate Quote</button>
+                                <button class="px-4 py-2 bg-white border border-purple-200 text-purple-600 rounded-2xl text-sm">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-blue-200 bg-blue-50 rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-briefcase text-white text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 bg-blue-600 text-white rounded-full text-xs font-medium">Recommended</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Personal Accident Insurance</h4>
+                            <p class="text-sm text-gray-600 mb-4">Additional protection against accidental injuries and disabilities</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Coverage Amount:</span>
+                                    <span class="font-semibold">₹25,00,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Estimated Premium:</span>
+                                    <span class="font-semibold text-blue-600">₹4,200/year</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Match Score:</span>
+                                    <span class="font-semibold text-green-600">88%</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <h5 class="font-medium text-gray-900 mb-2">Why Recommended:</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Active lifestyle with travel frequency</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Gap in current coverage portfolio</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Affordable premium for high coverage</li>
+                                </ul>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-2xl text-sm font-medium">Generate Quote</button>
+                                <button class="px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-2xl text-sm">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-green-200 bg-green-50 rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-piggy-bank text-white text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 bg-green-600 text-white rounded-full text-xs font-medium">Consider</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Child Education Plan</h4>
+                            <p class="text-sm text-gray-600 mb-4">Secure your children's educational future with guaranteed returns</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Maturity Amount:</span>
+                                    <span class="font-semibold">₹50,00,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Monthly Premium:</span>
+                                    <span class="font-semibold text-green-600">₹8,500</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Match Score:</span>
+                                    <span class="font-semibold text-yellow-600">75%</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <h5 class="font-medium text-gray-900 mb-2">Why Recommended:</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Two school-age children</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>High income capacity for investment</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Tax benefits under Section 80C</li>
+                                </ul>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-green-600 text-white rounded-2xl text-sm font-medium">Generate Quote</button>
+                                <button class="px-4 py-2 bg-white border border-green-200 text-green-600 rounded-2xl text-sm">Details</button>
+                            </div>
+                        </div>
+
+                        <div class="border border-orange-200 bg-orange-50 rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-orange-600 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-umbrella text-white text-xl"></i>
+                                </div>
+                                <span class="px-3 py-1 bg-orange-600 text-white rounded-full text-xs font-medium">Consider</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Critical Illness Cover</h4>
+                            <p class="text-sm text-gray-600 mb-4">Additional protection against major illnesses with lump sum benefit</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Coverage Amount:</span>
+                                    <span class="font-semibold">₹20,00,000</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Annual Premium:</span>
+                                    <span class="font-semibold text-orange-600">₹12,800</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Match Score:</span>
+                                    <span class="font-semibold text-yellow-600">70%</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <h5 class="font-medium text-gray-900 mb-2">Why Recommended:</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Age group with increasing health risks</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Complements existing health insurance</li>
+                                    <li class="flex items-center"><i class="fa-solid fa-check text-green-600 mr-2"></i>Family history considerations</li>
+                                </ul>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-orange-600 text-white rounded-2xl text-sm font-medium">Generate Quote</button>
+                                <button class="px-4 py-2 bg-white border border-orange-200 text-orange-600 rounded-2xl text-sm">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="chatbot-container" class="fixed bottom-6 right-6 z-50">
+    <div id="chatbot-widget" class="bg-white rounded-2xl shadow-lg border border-gray-200 w-80 h-96 hidden flex flex-col">
+        <div class="bg-gradient-to-r from-purple-600 to-purple-800 text-white p-4 rounded-t-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">SCBx Assistant</h4>
+                        <p class="text-xs opacity-90">Online</p>
+                    </div>
+                </div>
+                <button id="close-chatbot" class="text-white hover:text-gray-200">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto space-y-3">
+            <div class="flex items-start space-x-2">
+                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-robot text-white text-xs"></i>
+                </div>
+                <div class="bg-gray-100 rounded-2xl p-3 max-w-xs">
+                    <p class="text-sm">Hi! I can help you with Sarah Johnson's profile information, policy details, or suggest next actions. What would you like to know?</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-4 border-t border-gray-200">
+            <div class="flex items-center space-x-2">
+                <input id="chatbot-input" type="text" placeholder="Ask about this customer..." class="flex-1 border border-gray-200 rounded-2xl px-4 py-2 text-sm focus:outline-none focus:border-purple-600">
+                <button id="send-message" class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center hover:bg-purple-700">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+            <div class="flex items-center space-x-2 mt-2">
+                <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">Policy status</button>
+                <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">Renewal dates</button>
+                <button class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200">Recommendations</button>
+            </div>
+        </div>
+    </div>
+    
+    <button id="chatbot-toggle" class="w-14 h-14 bg-gradient-to-r from-purple-600 to-purple-800 text-white rounded-full shadow-lg hover:shadow-xl transition-shadow flex items-center justify-center">
+        <i class="fa-solid fa-comment text-xl"></i>
+    </button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Premium Payment Chart
+    Highcharts.chart('premium-chart', {
+        chart: {
+            type: 'area',
+            backgroundColor: 'transparent'
+        },
+        title: {
+            text: 'Premium Payment History'
+        },
+        credits: {
+            enabled: false
+        },
+        xAxis: {
+            categories: ['Jan 2023', 'Apr 2023', 'Jul 2023', 'Oct 2023', 'Jan 2024', 'Mar 2024']
+        },
+        yAxis: {
+            title: {
+                text: 'Premium Amount (₹)'
+            }
+        },
+        series: [{
+            name: 'Premium Payments',
+            data: [45000, 52000, 28500, 45000, 52000, 3500],
+            color: '#8b45ff',
+            fillColor: {
+                linearGradient: {
+                    x1: 0,
+                    y1: 0,
+                    x2: 0,
+                    y2: 1
+                },
+                stops: [
+                    [0, '#8b45ff'],
+                    [1, 'rgba(139, 69, 255, 0.1)']
+                ]
+            }
+        }],
+        plotOptions: {
+            area: {
+                marker: {
+                    enabled: true,
+                    radius: 5
+                }
+            }
+        }
+    });
+
+    // Chatbot functionality
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const chatbotWidget = document.getElementById('chatbot-widget');
+    const closeChatbot = document.getElementById('close-chatbot');
+    const chatbotInput = document.getElementById('chatbot-input');
+    const sendMessage = document.getElementById('send-message');
+    const chatbotMessages = document.getElementById('chatbot-messages');
+
+    chatbotToggle.addEventListener('click', function() {
+        chatbotWidget.classList.toggle('hidden');
+        chatbotWidget.classList.toggle('flex');
+    });
+
+    closeChatbot.addEventListener('click', function() {
+        chatbotWidget.classList.add('hidden');
+        chatbotWidget.classList.remove('flex');
+    });
+
+    function addMessage(message, isUser = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `flex items-start space-x-2 ${isUser ? 'justify-end' : ''}`;
+        
+        if (isUser) {
+            messageDiv.innerHTML = `
+                <div class="bg-purple-600 text-white rounded-2xl p-3 max-w-xs">
+                    <p class="text-sm">${message}</p>
+                </div>
+                <div class="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-user text-gray-600 text-xs"></i>
+                </div>
+            `;
+        } else {
+            messageDiv.innerHTML = `
+                <div class="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-robot text-white text-xs"></i>
+                </div>
+                <div class="bg-gray-100 rounded-2xl p-3 max-w-xs">
+                    <p class="text-sm">${message}</p>
+                </div>
+            `;
+        }
+        
+        chatbotMessages.appendChild(messageDiv);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function handleBotResponse(userMessage) {
+        setTimeout(() => {
+            let response = "I can help you with Sarah Johnson's profile information. What specific details do you need?";
+            
+            if (userMessage.toLowerCase().includes('policy') || userMessage.toLowerCase().includes('renewal')) {
+                response = "Sarah has 4 active policies. Her life insurance policy expires on March 18, 2024 and needs immediate attention for renewal.";
+            } else if (userMessage.toLowerCase().includes('birthday') || userMessage.toLowerCase().includes('birth')) {
+                response = "Sarah's birthday is on March 15 (in 3 days)! This is a great opportunity for cross-selling and relationship building.";
+            } else if (userMessage.toLowerCase().includes('contact') || userMessage.toLowerCase().includes('call')) {
+                response = "Sarah prefers email and WhatsApp communication. Her last contact was today for health insurance renewal. Phone calls are preferred in the evening only.";
+            } else if (userMessage.toLowerCase().includes('recommend') || userMessage.toLowerCase().includes('product')) {
+                response = "Top recommendations for Sarah: Home Insurance (95% match), Personal Accident (88% match), and Child Education Plan (75% match) based on her profile.";
+            }
+            
+            addMessage(response);
+        }, 1000);
+    }
+
+    sendMessage.addEventListener('click', function() {
+        const message = chatbotInput.value.trim();
+        if (message) {
+            addMessage(message, true);
+            chatbotInput.value = '';
+            handleBotResponse(message);
+        }
+    });
+
+    chatbotInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage.click();
+        }
+    });
+});
+</script>
+
+
+</body></html>

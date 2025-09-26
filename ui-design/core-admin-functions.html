@@ -1,0 +1,1455 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "purple": {
+          "50": "#faf7ff",
+          "100": "#f3edff",
+          "200": "#e9dcff",
+          "300": "#d6bfff",
+          "400": "#bc95ff",
+          "500": "#a06cff",
+          "600": "#8b45ff",
+          "700": "#7c2eff",
+          "800": "#6b1fff",
+          "900": "#5a15e8"
+        }
+      },
+      "fontFamily": {}
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+<header id="header" class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+    <div class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900">SCBx Insurance CRM</h1>
+                    <p class="text-xs text-gray-500">User Management &amp; Lead Assignment</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl hover:bg-purple-200 transition-colors">
+                    <i class="fa-solid fa-user-plus mr-2"></i>
+                    Add User
+                </button>
+                <button class="flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl hover:bg-gray-200 transition-colors">
+                    <i class="fa-solid fa-file-import mr-2"></i>
+                    Bulk Import
+                </button>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-2 bg-gray-100 rounded-2xl px-4 py-2">
+                <i class="fa-solid fa-search text-gray-400"></i>
+                <input type="text" placeholder="Search users, campaigns..." class="bg-transparent border-none outline-none w-64 text-sm">
+            </div>
+            <button class="relative p-2 text-gray-600 hover:text-purple-600 transition-colors">
+                <i class="fa-solid fa-bell text-lg"></i>
+                <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">5</span>
+            </button>
+            <div class="flex items-center space-x-3">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Admin" class="w-10 h-10 rounded-2xl">
+                <div>
+                    <p class="text-sm font-semibold text-gray-900">Admin Panel</p>
+                    <p class="text-xs text-gray-500">System Administrator</p>
+                </div>
+                <i class="fa-solid fa-chevron-down text-gray-400"></i>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="flex">
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 h-screen sticky top-16 overflow-y-auto">
+        <nav class="p-4 space-y-2">
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-users"></i>
+                <span>Leads</span>
+                <span class="ml-auto bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded-full">24</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Customers</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Policies</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Campaigns</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-2xl transition-colors cursor-pointer">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span>Reports</span>
+            </span>
+            <span class="flex items-center space-x-3 px-4 py-3 bg-purple-50 text-purple-700 rounded-2xl cursor-pointer">
+                <i class="fa-solid fa-cog"></i>
+                <span class="font-medium">Admin Settings</span>
+            </span>
+        </nav>
+        
+        <div class="p-4 mt-8">
+            <div class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl p-4 text-white">
+                <h3 class="font-semibold mb-2">System Status</h3>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm opacity-90">Active Users</span>
+                    <span class="text-sm font-semibold">47/50</span>
+                </div>
+                <div class="w-full bg-purple-400 rounded-full h-2 mb-3">
+                    <div class="bg-white h-2 rounded-full" style="width: 94%"></div>
+                </div>
+                <p class="text-xs opacity-90">System performance optimal</p>
+            </div>
+        </div>
+    </aside>
+
+    <main id="main-content" class="flex-1 p-6 space-y-6">
+        <section id="admin-overview" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-users text-blue-600 text-xl"></i>
+                    </div>
+                    <span class="text-blue-600 text-sm font-semibold">+3</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-1">47</h3>
+                <p class="text-gray-600 text-sm">Active Agents</p>
+                <p class="text-xs text-gray-400 mt-2">Total system users</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-bullhorn text-green-600 text-xl"></i>
+                    </div>
+                    <span class="text-green-600 text-sm font-semibold">+2</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-1">12</h3>
+                <p class="text-gray-600 text-sm">Active Campaigns</p>
+                <p class="text-xs text-gray-400 mt-2">Running campaigns</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-user-plus text-purple-600 text-xl"></i>
+                    </div>
+                    <span class="text-purple-600 text-sm font-semibold">+156</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-1">2,847</h3>
+                <p class="text-gray-600 text-sm">Total Leads</p>
+                <p class="text-xs text-gray-400 mt-2">This month</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-sync text-orange-600 text-xl"></i>
+                    </div>
+                    <span class="text-orange-600 text-sm font-semibold">Auto</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-1">89%</h3>
+                <p class="text-gray-600 text-sm">Assignment Rate</p>
+                <p class="text-xs text-gray-400 mt-2">Automated assignments</p>
+            </div>
+        </section>
+
+        <section id="user-management" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">User Management</h3>
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Add New User</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">Bulk Actions</button>
+                    <select class="text-sm border border-gray-200 rounded-xl px-3 py-2">
+                        <option>All Roles</option>
+                        <option>Agents</option>
+                        <option>Managers</option>
+                        <option>Admins</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50 rounded-xl">
+                        <tr>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">
+                                <input type="checkbox" class="rounded border-gray-300">
+                            </th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">User</th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">Role</th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">Department</th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">Performance</th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">Status</th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">Last Active</th>
+                            <th class="text-left p-4 text-sm font-semibold text-gray-700">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="space-y-2">
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4">
+                                <input type="checkbox" class="rounded border-gray-300">
+                            </td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-10 h-10 rounded-2xl">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">John Anderson</p>
+                                        <p class="text-sm text-gray-500">john.anderson@scbx.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Senior Agent</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">Life Insurance</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-xs font-medium text-green-600">85%</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Active</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">2 hours ago</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-xl">
+                                        <i class="fa-solid fa-edit"></i>
+                                    </button>
+                                    <button class="p-2 text-purple-600 hover:bg-purple-50 rounded-xl">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-xl">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4">
+                                <input type="checkbox" class="rounded border-gray-300">
+                            </td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-10 h-10 rounded-2xl">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Sarah Mitchell</p>
+                                        <p class="text-sm text-gray-500">sarah.mitchell@scbx.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Team Manager</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">Health Insurance</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-500 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                    <span class="text-xs font-medium text-blue-600">92%</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Active</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">1 hour ago</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-xl">
+                                        <i class="fa-solid fa-edit"></i>
+                                    </button>
+                                    <button class="p-2 text-purple-600 hover:bg-purple-50 rounded-xl">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-xl">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4">
+                                <input type="checkbox" class="rounded border-gray-300">
+                            </td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="User" class="w-10 h-10 rounded-2xl">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Michael Chen</p>
+                                        <p class="text-sm text-gray-500">michael.chen@scbx.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Agent</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">Motor Insurance</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 67%"></div>
+                                    </div>
+                                    <span class="text-xs font-medium text-yellow-600">67%</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Away</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">3 hours ago</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-xl">
+                                        <i class="fa-solid fa-edit"></i>
+                                    </button>
+                                    <button class="p-2 text-purple-600 hover:bg-purple-50 rounded-xl">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-xl">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4">
+                                <input type="checkbox" class="rounded border-gray-300">
+                            </td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="User" class="w-10 h-10 rounded-2xl">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Lisa Rodriguez</p>
+                                        <p class="text-sm text-gray-500">lisa.rodriguez@scbx.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">Junior Agent</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">Travel Insurance</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 78%"></div>
+                                    </div>
+                                    <span class="text-xs font-medium text-green-600">78%</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Active</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">30 minutes ago</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-xl">
+                                        <i class="fa-solid fa-edit"></i>
+                                    </button>
+                                    <button class="p-2 text-purple-600 hover:bg-purple-50 rounded-xl">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-xl">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4">
+                                <input type="checkbox" class="rounded border-gray-300">
+                            </td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="User" class="w-10 h-10 rounded-2xl">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">David Kim</p>
+                                        <p class="text-sm text-gray-500">david.kim@scbx.com</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Senior Agent</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">Corporate Insurance</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-red-500 h-2 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                    <span class="text-xs font-medium text-red-600">45%</span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">Inactive</span>
+                            </td>
+                            <td class="p-4 text-sm text-gray-600">2 days ago</td>
+                            <td class="p-4">
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-xl">
+                                        <i class="fa-solid fa-edit"></i>
+                                    </button>
+                                    <button class="p-2 text-purple-600 hover:bg-purple-50 rounded-xl">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="p-2 text-red-600 hover:bg-red-50 rounded-xl">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="flex items-center justify-between mt-6">
+                <div class="text-sm text-gray-600">
+                    Showing 1-5 of 47 users
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">Previous</button>
+                    <button class="px-3 py-2 bg-purple-600 text-white rounded-xl text-sm">1</button>
+                    <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">2</button>
+                    <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">3</button>
+                    <button class="px-3 py-2 border border-gray-200 rounded-xl text-sm hover:bg-gray-50">Next</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="lead-assignment-logic" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900">Lead Assignment Rules</h3>
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Add Rule</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="p-4 border border-green-200 bg-green-50 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-check text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Round Robin Assignment</h4>
+                                    <p class="text-sm text-gray-600">Distributes leads evenly among available agents</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-green-600 text-white rounded-full text-xs">Active</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-500">Priority:</span>
+                                <span class="font-medium ml-2">High</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Conditions:</span>
+                                <span class="font-medium ml-2">All leads</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Assigned Today:</span>
+                                <span class="font-medium ml-2">156 leads</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Success Rate:</span>
+                                <span class="font-medium ml-2 text-green-600">89%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-blue-200 bg-blue-50 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-star text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Expertise-Based Assignment</h4>
+                                    <p class="text-sm text-gray-600">Assigns based on agent specialization</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-blue-600 text-white rounded-full text-xs">Active</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-500">Priority:</span>
+                                <span class="font-medium ml-2">Medium</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Conditions:</span>
+                                <span class="font-medium ml-2">Product type match</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Assigned Today:</span>
+                                <span class="font-medium ml-2">89 leads</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Success Rate:</span>
+                                <span class="font-medium ml-2 text-blue-600">76%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-purple-200 bg-purple-50 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-clock text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Time-Based Assignment</h4>
+                                    <p class="text-sm text-gray-600">Assigns based on agent availability</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2 py-1 bg-yellow-600 text-white rounded-full text-xs">Paused</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-500">Priority:</span>
+                                <span class="font-medium ml-2">Low</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Conditions:</span>
+                                <span class="font-medium ml-2">Working hours</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Assigned Today:</span>
+                                <span class="font-medium ml-2">0 leads</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">Success Rate:</span>
+                                <span class="font-medium ml-2 text-gray-500">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Assignment Analytics</h3>
+                <div id="assignment-chart" class="h-64 mb-6"></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 rounded-2xl">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="text-sm font-medium text-gray-700">Successful Assignments</span>
+                        </div>
+                        <p class="text-xl font-bold text-gray-900">1,847</p>
+                        <p class="text-xs text-gray-500">This month</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-2xl">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <span class="text-sm font-medium text-gray-700">Failed Assignments</span>
+                        </div>
+                        <p class="text-xl font-bold text-gray-900">203</p>
+                        <p class="text-xs text-gray-500">This month</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="campaign-import" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">Campaign Lead Import</h3>
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Import Leads</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">Download Template</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2">
+                    <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-purple-400 transition-colors cursor-pointer">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-cloud-upload text-purple-600 text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Drop files to upload</h4>
+                        <p class="text-gray-600 mb-4">or click to select files from your computer</p>
+                        <p class="text-sm text-gray-500">Supports CSV, Excel files up to 10MB</p>
+                        <button class="mt-4 px-6 py-3 bg-purple-600 text-white rounded-2xl font-medium">Choose Files</button>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h4 class="font-semibold text-gray-900 mb-4">Recent Imports</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-2xl">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-green-100 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-file-csv text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">health_insurance_leads_march.csv</p>
+                                        <p class="text-sm text-gray-500">156 leads imported • 2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Completed</span>
+                                    <button class="p-2 text-gray-400 hover:text-gray-600">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-2xl">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-file-excel text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">motor_insurance_campaign.xlsx</p>
+                                        <p class="text-sm text-gray-500">89 leads imported • 1 day ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Completed</span>
+                                    <button class="p-2 text-gray-400 hover:text-gray-600">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-2xl">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded-2xl flex items-center justify-center">
+                                        <i class="fa-solid fa-spinner fa-spin text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">life_insurance_prospects.csv</p>
+                                        <p class="text-sm text-gray-500">Processing 234 leads • Started 5 minutes ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Processing</span>
+                                    <div class="w-16 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-2xl">
+                        <h4 class="font-semibold text-blue-900 mb-2">Import Guidelines</h4>
+                        <ul class="text-sm text-blue-800 space-y-1">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mr-2 mt-0.5"></i>Include required fields: Name, Phone, Email</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mr-2 mt-0.5"></i>Use standard date format (DD/MM/YYYY)</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mr-2 mt-0.5"></i>Remove duplicate entries</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-blue-600 mr-2 mt-0.5"></i>Validate phone numbers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-2xl">
+                        <h4 class="font-semibold text-gray-900 mb-3">Import Statistics</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Total Imports This Month:</span>
+                                <span class="font-semibold">12</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Total Leads Imported:</span>
+                                <span class="font-semibold">2,847</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Success Rate:</span>
+                                <span class="font-semibold text-green-600">94%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Duplicates Removed:</span>
+                                <span class="font-semibold">156</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-purple-50 border border-purple-200 rounded-2xl">
+                        <h4 class="font-semibold text-purple-900 mb-2">Deduplication Rules</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-purple-800">Phone Number Match</span>
+                                <span class="px-2 py-1 bg-purple-600 text-white rounded-full text-xs">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-purple-800">Email Address Match</span>
+                                <span class="px-2 py-1 bg-purple-600 text-white rounded-full text-xs">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-purple-800">Name + DOB Match</span>
+                                <span class="px-2 py-1 bg-gray-400 text-white rounded-full text-xs">Inactive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="role-permissions" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900">Role Management</h3>
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-2xl text-sm font-medium">Create Role</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-crown text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">System Administrator</h4>
+                                    <p class="text-sm text-gray-600">Full system access and control</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">3 users</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs">User Management</span>
+                            <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs">System Settings</span>
+                            <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs">All Reports</span>
+                            <span class="px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs">Data Export</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-purple-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-users text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Team Manager</h4>
+                                    <p class="text-sm text-gray-600">Manage team members and performance</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">8 users</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Team Reports</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Lead Assignment</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Performance Review</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-user-tie text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Senior Agent</h4>
+                                    <p class="text-sm text-gray-600">Experienced agents with additional privileges</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">15 users</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Customer Management</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Quote Generation</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Policy Creation</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-user text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Agent</h4>
+                                    <p class="text-sm text-gray-600">Standard agent with basic permissions</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-500">21 users</span>
+                                <button class="p-1 text-gray-400 hover:text-gray-600">
+                                    <i class="fa-solid fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Lead Management</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Customer Contact</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Basic Reports</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Permission Matrix</h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-3 text-gray-700 font-medium">Permission</th>
+                                <th class="text-center py-3 text-gray-700 font-medium">Admin</th>
+                                <th class="text-center py-3 text-gray-700 font-medium">Manager</th>
+                                <th class="text-center py-3 text-gray-700 font-medium">Sr. Agent</th>
+                                <th class="text-center py-3 text-gray-700 font-medium">Agent</th>
+                            </tr>
+                        </thead>
+                        <tbody class="space-y-2">
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">User Management</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">Lead Assignment</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">Customer Management</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">Quote Generation</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-minus text-yellow-600"></i>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">Policy Creation</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">System Reports</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-minus text-yellow-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 text-gray-900">Data Export</td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-check text-green-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-minus text-yellow-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                                <td class="text-center py-3">
+                                    <i class="fa-solid fa-times text-red-600"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-4 p-3 bg-gray-50 rounded-xl">
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fa-solid fa-check text-green-600"></i>
+                                <span class="text-gray-600">Full Access</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i class="fa-solid fa-minus text-yellow-600"></i>
+                                <span class="text-gray-600">Limited Access</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i class="fa-solid fa-times text-red-600"></i>
+                                <span class="text-gray-600">No Access</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="system-logs" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">System Activity Logs</h3>
+                <div class="flex space-x-2">
+                    <select class="text-sm border border-gray-200 rounded-xl px-3 py-2">
+                        <option>All Activities</option>
+                        <option>User Actions</option>
+                        <option>Lead Assignments</option>
+                        <option>System Events</option>
+                    </select>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">Export Logs</button>
+                </div>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-4 border-l-4 border-green-500 bg-green-50 rounded-r-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-green-100 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-user-plus text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">New user created</p>
+                            <p class="text-sm text-gray-600">Lisa Rodriguez added as Junior Agent by Sarah Mitchell</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-900">2:34 PM</p>
+                        <p class="text-xs text-gray-500">Today</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-l-4 border-blue-500 bg-blue-50 rounded-r-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-sync text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Lead assignment rule updated</p>
+                            <p class="text-sm text-gray-600">Round Robin Assignment rule modified by John Anderson</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-900">1:15 PM</p>
+                        <p class="text-xs text-gray-500">Today</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-l-4 border-purple-500 bg-purple-50 rounded-r-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-purple-100 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-file-import text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Bulk lead import completed</p>
+                            <p class="text-sm text-gray-600">156 leads imported from health_insurance_leads_march.csv</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-900">11:45 AM</p>
+                        <p class="text-xs text-gray-500">Today</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-l-4 border-orange-500 bg-orange-50 rounded-r-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-orange-100 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-shield text-orange-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Role permissions updated</p>
+                            <p class="text-sm text-gray-600">Senior Agent role permissions modified by System Administrator</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-900">10:22 AM</p>
+                        <p class="text-xs text-gray-500">Today</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-l-4 border-red-500 bg-red-50 rounded-r-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-exclamation-triangle text-red-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Failed login attempt</p>
+                            <p class="text-sm text-gray-600">Multiple failed login attempts for user david.kim@scbx.com</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-900">9:18 AM</p>
+                        <p class="text-xs text-gray-500">Today</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-l-4 border-gray-500 bg-gray-50 rounded-r-2xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gray-100 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-database text-gray-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Database backup completed</p>
+                            <p class="text-sm text-gray-600">Automated daily backup completed successfully</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-900">3:00 AM</p>
+                        <p class="text-xs text-gray-500">Today</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-center mt-6">
+                <button class="px-6 py-3 border border-gray-200 text-gray-700 rounded-2xl hover:bg-gray-50 transition-colors">
+                    Load More Activities
+                </button>
+            </div>
+        </section>
+
+        <section id="system-settings" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">System Configuration</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Auto Assignment Timeout</label>
+                        <div class="flex items-center space-x-3">
+                            <input type="range" min="1" max="60" value="15" class="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <span class="text-sm font-medium text-gray-900 w-16">15 min</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Time before reassigning unresponded leads</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Maximum Leads per Agent</label>
+                        <div class="flex items-center space-x-3">
+                            <input type="number" value="50" class="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                            <span class="text-sm text-gray-600">leads</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Maximum active leads per agent</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Deduplication Window</label>
+                        <select class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                            <option>24 hours</option>
+                            <option>48 hours</option>
+                            <option>7 days</option>
+                            <option>30 days</option>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-1">Time window for duplicate lead detection</p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-700">Auto Assignment</h4>
+                            <p class="text-xs text-gray-500">Automatically assign new leads</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" class="sr-only peer" checked="">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-700">Email Notifications</h4>
+                            <p class="text-xs text-gray-500">Send email alerts for system events</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" class="sr-only peer" checked="">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-700">Audit Logging</h4>
+                            <p class="text-xs text-gray-500">Log all system activities</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" class="sr-only peer" checked="">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-6 px-4 py-3 bg-purple-600 text-white rounded-2xl font-medium hover:bg-purple-700">
+                    Save Configuration
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Integration Settings</h3>
+                
+                <div class="space-y-4">
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-envelope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Email Service</h4>
+                                    <p class="text-sm text-gray-600">SMTP configuration for notifications</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Connected</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>Server: smtp.scbx.com</p>
+                            <p>Port: 587 (TLS)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-phone text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">SMS Gateway</h4>
+                                    <p class="text-sm text-gray-600">SMS notifications and alerts</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Connected</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>Provider: Twilio</p>
+                            <p>Balance: ₹2,450 credits</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-purple-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-database text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">CRM Integration</h4>
+                                    <p class="text-sm text-gray-600">External CRM sync</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Pending</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>System: Salesforce</p>
+                            <p>Last Sync: Not configured</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-orange-100 rounded-2xl flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-bar text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Analytics Platform</h4>
+                                    <p class="text-sm text-gray-600">Business intelligence integration</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">Disconnected</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>System: Google Analytics</p>
+                            <p>Status: Authentication required</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-6 px-4 py-3 bg-gray-100 text-gray-700 rounded-2xl font-medium hover:bg-gray-200">
+                    Manage Integrations
+                </button>
+            </div>
+        </section>
+
+        <section id="performance-analytics" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">System Performance Analytics</h3>
+                <select class="text-sm border border-gray-200 rounded-xl px-3 py-2">
+                    <option>Last 30 days</option>
+                    <option>Last 7 days</option>
+                    <option>Last 3 months</option>
+                    <option>This year</option>
+                </select>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2">
+                    <div id="performance-chart" class="h-80"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-gradient-to-r from-green-50 to-green-100 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-green-900">System Uptime</h4>
+                            <i class="fa-solid fa-server text-green-600"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-green-900">99.8%</p>
+                        <p class="text-sm text-green-700">Last 30 days</p>
+                    </div>
+                    
+                    <div class="p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-blue-900">Response Time</h4>
+                            <i class="fa-solid fa-clock text-blue-600"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-blue-900">1.2s</p>
+                        <p class="text-sm text-blue-700">Average response</p>
+                    </div>
+                    
+                    <div class="p-4 bg-gradient-to-r from-purple-50 to-purple-100 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-purple-900">Active Sessions</h4>
+                            <i class="fa-solid fa-users text-purple-600"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-purple-900">42</p>
+                        <p class="text-sm text-purple-700">Current users online</p>
+                    </div>
+                    
+                    <div class="p-4 bg-gradient-to-r from-orange-50 to-orange-100 rounded-2xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-orange-900">Data Storage</h4>
+                            <i class="fa-solid fa-database text-orange-600"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-orange-900">67%</p>
+                        <p class="text-sm text-orange-700">Storage utilized</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="backup-maintenance" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Backup &amp; Recovery</h3>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-green-50 border border-green-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-check text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Last Backup</h4>
+                                    <p class="text-sm text-gray-600">Full system backup completed successfully</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-green-600 font-medium">3:00 AM Today</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>Size: 2.4 GB • Duration: 12 minutes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 border border-gray-200 rounded-2xl">
+                        <h4 class="font-semibold text-gray-900 mb-3">Backup Schedule</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Daily Full Backup</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Hourly Incremental</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Active</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Weekly Archive</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Scheduled</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button class="flex-1 px-4 py-3 bg-purple-600 text-white rounded-2xl font-medium">Start Backup</button>
+                        <button class="flex-1 px-4 py-3 bg-gray-100 text-gray-700 rounded-2xl font-medium">View History</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">System Maintenance</h3>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-yellow-600 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-wrench text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Scheduled Maintenance</h4>
+                                    <p class="text-sm text-gray-600">System update planned</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-yellow-600 font-medium">Tomorrow 2:00 AM</span>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>Duration: ~30 minutes • Type: Security patches</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-gray-50 rounded-2xl">
+                            <h4 class="font-semibold text-gray-900 mb-2">Database Health</h4>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                                </div>
+                                <span class="text-xs font-medium text-green-600">95%</span>
+                            </div>
+                            <p class="text-xs text-gray-500">Excellent</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gray-50 rounded-2xl">
+                            <h4 class="font-semibold text-gray-900 mb-2">Server Load</h4>
+                            <div class="flex items-center space-x-2 mb-1">
+                                <div class="w-16 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 68%"></div>
+                                </div>
+                                <span class="text-xs font-medium text-blue-600">68%</span>
+                            </div>
+                            <p class="text-xs text-gray-500">Normal</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <button class="w-full px-4 py-2 bg-orange-600 text-white rounded-2xl text-sm font-medium">Run Diagnostics</button>
+                        <button class="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl text-sm font-medium">View Maintenance Log</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="user-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-gray-900">Add New User</h2>
+                <button id="close-user-modal" class="text-gray-400 hover:text-gray-600">
+                    </button></div></div></div></div></body></html>
