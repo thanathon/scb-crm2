@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { Icon } from '@/components/ui/Icon'
 import { NavigationItem, MonthlyTarget } from '../types/dashboard'
 
@@ -61,9 +62,10 @@ const navigationItems: NavigationItem[] = [
 ]
 
 export default function DashboardSidebar({ isOpen, onClose, monthlyTarget }: DashboardSidebarProps) {
+  const router = useRouter()
+
   const handleNavClick = (href: string) => {
-    // TODO: Implement navigation
-    console.log('Navigate to:', href)
+    router.push(href)
     if (onClose) {
       onClose()
     }
