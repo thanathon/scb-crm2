@@ -60,7 +60,21 @@ import {
   faVideo,
   faShieldHalved,
   faCalendarPlus,
-  faXmark
+  faXmark,
+  faChevronRight,
+  faDownload,
+  faFileImport,
+  faInbox,
+  faStar,
+  faFilter,
+  faArrowsRotate,
+  faTag,
+  faArchive,
+  faSort,
+  faSortUp,
+  faSortDown,
+  faUserTie,
+  faClipboardList
 } from '@fortawesome/free-solid-svg-icons'
 import { cn } from '@/lib/utils'
 
@@ -99,15 +113,25 @@ const iconMap = {
   'palette': faPalette,
   'rocket': faRocket,
   'plus': faPlus,
-  'file-import': faUpload, // Using upload as fallback
+  'file-import': faFileImport,
+  'download': faDownload,
+  'inbox': faInbox,
+  'star': faStar,
+  'filter': faFilter,
+  'arrows-rotate': faArrowsRotate,
+  'tag': faTag,
+  'archive': faArchive,
+  'sort': faSort,
+  'sort-up': faSortUp,
+  'sort-down': faSortDown,
 
   // Dashboard specific
   'chart-line': faChartLine,
   'chart-bar': faChartBar,
   'chart-pie': faChartPie,
   'users': faUsers,
-  'user-tie': faUser, // Using user as fallback
-  'clipboard-list': faClipboard, // Using clipboard as fallback
+  'user-tie': faUserTie,
+  'clipboard-list': faClipboardList,
   'bullhorn': faBullhorn,
   'trophy': faTrophy,
   'dollar-sign': faDollarSign,
@@ -124,6 +148,7 @@ const iconMap = {
   'arrow-right': faArrowRight,
   'arrow-left': faArrowLeft,
   'chevron-left': faChevronLeft,
+  'chevron-right': faChevronRight,
   'heart-pulse': faHeart, // Using heart as fallback
   'car': faCar,
   'question-circle': faQuestionCircle,

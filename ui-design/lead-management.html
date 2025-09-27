@@ -67,15 +67,15 @@
                 </div>
             </div>
             <div class="flex items-center space-x-4">
-                <button class="flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl hover:bg-purple-200 transition-colors">
+                <button data-action="new-lead" class="flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-2xl hover:bg-purple-200 transition-colors">
                     <i class="fa-solid fa-plus mr-2"></i>
                     New Lead
                 </button>
-                <button class="flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl hover:bg-gray-200 transition-colors">
+                <button data-action="import-leads" class="flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-2xl hover:bg-gray-200 transition-colors">
                     <i class="fa-solid fa-file-import mr-2"></i>
                     Import Leads
                 </button>
-                <button class="flex items-center px-4 py-2 bg-green-100 text-green-700 rounded-2xl hover:bg-green-200 transition-colors">
+                <button data-action="export-data" class="flex items-center px-4 py-2 bg-green-100 text-green-700 rounded-2xl hover:bg-green-200 transition-colors">
                     <i class="fa-solid fa-download mr-2"></i>
                     Export Data
                 </button>
@@ -1338,4 +1338,577 @@
                         </div>
                         <div class="text-left">
                             <h4 class="font-semibold">Add New Lead</h4>
-                            </div></button></div></div></section></main></div></body></html>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+// Lead Management Phase 1: Header Action Buttons → Mock Modals
+(function() {
+    'use strict';
+
+    // Modal management
+    let currentModal = null;
+    let focusedElementBeforeModal = null;
+
+    // Toast notification system
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `fixed top-4 right-4 z-60 px-6 py-3 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full`;
+
+        if (type === 'success') {
+            toast.className += ' bg-green-500 text-white';
+        } else if (type === 'error') {
+            toast.className += ' bg-red-500 text-white';
+        }
+
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        // Animate in
+        setTimeout(() => {
+            toast.classList.remove('translate-x-full');
+        }, 10);
+
+        // Auto dismiss after 3 seconds
+        setTimeout(() => {
+            toast.classList.add('translate-x-full');
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 300);
+        }, 3000);
+    }
+
+    // Modal base functionality
+    function createModal(content, size = 'max-w-lg') {
+        const modal = document.createElement('div');
+        modal.className = 'fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+
+        const modalContent = document.createElement('div');
+        modalContent.className = `bg-white rounded-2xl shadow-xl ${size} w-full max-h-[90vh] overflow-y-auto`;
+        modalContent.innerHTML = content;
+
+        modal.appendChild(modalContent);
+        return modal;
+    }
+
+    function showModal(modal) {
+        focusedElementBeforeModal = document.activeElement;
+        currentModal = modal;
+        document.body.appendChild(modal);
+
+        // Focus first focusable element
+        const firstFocusable = modal.querySelector('input, button, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (firstFocusable) {
+            firstFocusable.focus();
+        }
+
+        // Prevent body scroll
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal() {
+        if (currentModal) {
+            document.body.removeChild(currentModal);
+            currentModal = null;
+
+            // Restore focus
+            if (focusedElementBeforeModal) {
+                focusedElementBeforeModal.focus();
+            }
+
+            // Restore body scroll
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Focus trap for modals
+    function trapFocus(modal) {
+        const focusableElements = modal.querySelectorAll(
+            'input, button, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstFocusable = focusableElements[0];
+        const lastFocusable = focusableElements[focusableElements.length - 1];
+
+        modal.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstFocusable) {
+                        e.preventDefault();
+                        lastFocusable.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastFocusable) {
+                        e.preventDefault();
+                        firstFocusable.focus();
+                    }
+                }
+            }
+        });
+    }
+
+    // New Lead Modal
+    function createNewLeadModal() {
+        const content = `
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Create New Lead</h2>
+                    <button class="modal-close w-8 h-8 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-times text-sm"></i>
+                    </button>
+                </div>
+
+                <form id="new-lead-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                        <input type="text" id="lead-name" name="name" required
+                               class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-purple-600 transition-colors"
+                               placeholder="Enter full name">
+                        <div class="error-message text-red-500 text-sm mt-1 hidden">Name is required</div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone *</label>
+                        <input type="tel" id="lead-phone" name="phone" required
+                               class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-purple-600 transition-colors"
+                               placeholder="Enter phone number">
+                        <div class="error-message text-red-500 text-sm mt-1 hidden">Phone is required</div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="lead-email" name="email"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-purple-600 transition-colors"
+                               placeholder="Enter email address">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Age</label>
+                        <input type="number" id="lead-age" name="age" min="18" max="100"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-purple-600 transition-colors"
+                               placeholder="Enter age">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                        <input type="text" id="lead-city" name="city"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-purple-600 transition-colors"
+                               placeholder="Enter city">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Campaign</label>
+                        <div class="relative">
+                            <select id="lead-campaign" name="campaign"
+                                    class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:border-purple-600 transition-colors appearance-none">
+                                <option value="">Select Campaign</option>
+                                <option value="digital-marketing">Digital Marketing</option>
+                                <option value="referral-program">Referral Program</option>
+                                <option value="cold-outreach">Cold Outreach</option>
+                                <option value="social-media">Social Media</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 pt-4">
+                        <button type="submit" id="create-lead-btn" disabled
+                                class="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-2xl font-medium hover:from-purple-700 hover:to-purple-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                            Create Lead
+                        </button>
+                        <button type="button" class="modal-close px-6 py-3 border border-gray-200 text-gray-700 rounded-2xl font-medium hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        `;
+
+        const modal = createModal(content);
+
+        // Form validation
+        const form = modal.querySelector('#new-lead-form');
+        const nameInput = modal.querySelector('#lead-name');
+        const phoneInput = modal.querySelector('#lead-phone');
+        const createBtn = modal.querySelector('#create-lead-btn');
+
+        function validateForm() {
+            const nameValid = nameInput.value.trim().length > 0;
+            const phoneValid = phoneInput.value.trim().length > 0;
+
+            // Update input borders
+            nameInput.classList.toggle('border-red-500', !nameValid && nameInput.value.length > 0);
+            phoneInput.classList.toggle('border-red-500', !phoneValid && phoneInput.value.length > 0);
+
+            // Show/hide error messages
+            const nameError = nameInput.parentNode.querySelector('.error-message');
+            const phoneError = phoneInput.parentNode.querySelector('.error-message');
+
+            nameError.classList.toggle('hidden', nameValid || nameInput.value.length === 0);
+            phoneError.classList.toggle('hidden', phoneValid || phoneInput.value.length === 0);
+
+            // Enable/disable create button
+            createBtn.disabled = !(nameValid && phoneValid);
+        }
+
+        nameInput.addEventListener('input', validateForm);
+        phoneInput.addEventListener('input', validateForm);
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Mock success action
+            showToast('Mock: Lead created successfully (not saved to database)');
+
+            // Close modal after short delay
+            setTimeout(() => {
+                hideModal();
+            }, 500);
+        });
+
+        return modal;
+    }
+
+    // Import Leads Modal
+    function createImportLeadsModal() {
+        const content = `
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Import Leads</h2>
+                    <button class="modal-close w-8 h-8 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-times text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Step 1: File Upload -->
+                <div id="upload-step" class="space-y-6">
+                    <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-purple-400 transition-colors cursor-pointer" id="dropzone">
+                        <div class="space-y-4">
+                            <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto">
+                                <i class="fa-solid fa-cloud-upload-alt text-2xl text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Drop CSV file here or click to browse</p>
+                                <p class="text-sm text-gray-500 mt-1">Only .csv files are supported</p>
+                            </div>
+                            <input type="file" id="csv-file-input" accept=".csv" class="hidden">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <button type="button" class="modal-close px-6 py-3 border border-gray-200 text-gray-700 rounded-2xl font-medium hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Preview -->
+                <div id="preview-step" class="space-y-6 hidden">
+                    <div class="bg-gray-50 rounded-2xl p-4">
+                        <h3 class="font-semibold text-gray-900 mb-4">Import Preview</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-2 px-3 font-medium text-gray-700">Name</th>
+                                        <th class="text-left py-2 px-3 font-medium text-gray-700">Phone</th>
+                                        <th class="text-left py-2 px-3 font-medium text-gray-700">Email</th>
+                                        <th class="text-left py-2 px-3 font-medium text-gray-700">City</th>
+                                        <th class="text-left py-2 px-3 font-medium text-gray-700">Campaign</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="preview-table-body">
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-2 px-3 text-gray-900">John Smith</td>
+                                        <td class="py-2 px-3 text-gray-600">9876543210</td>
+                                        <td class="py-2 px-3 text-gray-600">john@email.com</td>
+                                        <td class="py-2 px-3 text-gray-600">Mumbai</td>
+                                        <td class="py-2 px-3 text-gray-600">Digital Marketing</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-2 px-3 text-gray-900">Sarah Wilson</td>
+                                        <td class="py-2 px-3 text-gray-600">9876543211</td>
+                                        <td class="py-2 px-3 text-gray-600">sarah@email.com</td>
+                                        <td class="py-2 px-3 text-gray-600">Delhi</td>
+                                        <td class="py-2 px-3 text-gray-600">Referral Program</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-2 px-3 text-gray-900">Mike Johnson</td>
+                                        <td class="py-2 px-3 text-gray-600">9876543212</td>
+                                        <td class="py-2 px-3 text-gray-600">mike@email.com</td>
+                                        <td class="py-2 px-3 text-gray-600">Bangalore</td>
+                                        <td class="py-2 px-3 text-gray-600">Cold Outreach</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar (hidden initially) -->
+                    <div id="import-progress" class="hidden">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-700">Importing leads...</span>
+                            <span class="text-sm text-gray-500" id="progress-text">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full transition-all duration-300" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <button type="button" id="run-import-btn"
+                                class="px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-2xl font-medium hover:from-purple-700 hover:to-purple-800 transition-colors">
+                            Run Mock Import
+                        </button>
+                        <button type="button" class="modal-close px-6 py-3 border border-gray-200 text-gray-700 rounded-2xl font-medium hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const modal = createModal(content, 'max-w-2xl');
+
+        // File upload handling
+        const dropzone = modal.querySelector('#dropzone');
+        const fileInput = modal.querySelector('#csv-file-input');
+        const uploadStep = modal.querySelector('#upload-step');
+        const previewStep = modal.querySelector('#preview-step');
+        const runImportBtn = modal.querySelector('#run-import-btn');
+        const importProgress = modal.querySelector('#import-progress');
+        const progressBar = modal.querySelector('#progress-bar');
+        const progressText = modal.querySelector('#progress-text');
+
+        // Dropzone click handler
+        dropzone.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // File selection handler
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type === 'text/csv') {
+                // Show preview step
+                uploadStep.classList.add('hidden');
+                previewStep.classList.remove('hidden');
+            }
+        });
+
+        // Import simulation
+        runImportBtn.addEventListener('click', () => {
+            runImportBtn.disabled = true;
+            importProgress.classList.remove('hidden');
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 30;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+
+                    // Show success toast and close modal
+                    setTimeout(() => {
+                        showToast('Mock import completed: 3 leads processed (0 records actually saved)');
+                        hideModal();
+                    }, 500);
+                }
+
+                progressBar.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '%';
+            }, 100);
+        });
+
+        return modal;
+    }
+
+    // Export Data Modal
+    function createExportDataModal() {
+        const content = `
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900">Export Data</h2>
+                    <button class="modal-close w-8 h-8 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-times text-sm"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Format Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-4">Export Format</label>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-2xl hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="export-format" value="csv" checked class="text-purple-600 focus:ring-purple-600">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-green-100 text-green-600 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-file-csv text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">CSV (.csv)</p>
+                                        <p class="text-sm text-gray-500">Comma-separated values</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-2xl hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="export-format" value="xlsx" class="text-purple-600 focus:ring-purple-600">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-file-excel text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Excel (.xlsx)</p>
+                                        <p class="text-sm text-gray-500">Microsoft Excel format</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center space-x-3 p-3 border border-gray-200 rounded-2xl hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="export-format" value="json" class="text-purple-600 focus:ring-purple-600">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-code text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">JSON (.json)</p>
+                                        <p class="text-sm text-gray-500">JavaScript Object Notation</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filters Summary -->
+                    <div class="bg-gray-50 rounded-2xl p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Current Filters</h3>
+                        <p class="text-sm text-gray-600">All leads (247 records)</p>
+                    </div>
+
+                    <!-- Export Preview -->
+                    <div class="bg-blue-50 rounded-2xl p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Export Preview</h3>
+                        <p class="text-sm text-gray-600">Export will include: Name, Phone, Email, Status, Campaign, Created Date</p>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <button type="button" id="generate-export-btn"
+                                class="px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-2xl font-medium hover:from-purple-700 hover:to-purple-800 transition-colors">
+                            Generate Mock Export
+                        </button>
+                        <button type="button" class="modal-close px-6 py-3 border border-gray-200 text-gray-700 rounded-2xl font-medium hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const modal = createModal(content, 'max-w-xl');
+
+        // Export generation
+        const generateBtn = modal.querySelector('#generate-export-btn');
+
+        generateBtn.addEventListener('click', () => {
+            const selectedFormat = modal.querySelector('input[name="export-format"]:checked').value;
+            const currentYear = new Date().getFullYear();
+
+            // Mock success action
+            showToast(`Mock export file generated: leads_export_${currentYear}.${selectedFormat} (download not implemented)`);
+
+            // Close modal after short delay
+            setTimeout(() => {
+                hideModal();
+            }, 500);
+        });
+
+        return modal;
+    }
+
+    // Event delegation and initialization
+    function initializeLeadManagement() {
+        // Header action buttons event delegation
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const action = target.getAttribute('data-action');
+            let modal;
+
+            switch (action) {
+                case 'new-lead':
+                    modal = createNewLeadModal();
+                    break;
+                case 'import-leads':
+                    modal = createImportLeadsModal();
+                    break;
+                case 'export-data':
+                    modal = createExportDataModal();
+                    break;
+                default:
+                    return;
+            }
+
+            if (modal) {
+                showModal(modal);
+                trapFocus(modal);
+            }
+        });
+
+        // Modal close event delegation
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal-close') ||
+                e.target.closest('.modal-close')) {
+                e.preventDefault();
+                e.stopPropagation();
+                hideModal();
+            }
+
+            // Close modal when clicking backdrop
+            if (e.target.classList.contains('fixed') &&
+                e.target.classList.contains('inset-0')) {
+                hideModal();
+            }
+        });
+
+        // Keyboard event handling
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && currentModal) {
+                e.preventDefault();
+                hideModal();
+            }
+        });
+
+        // Prevent form submissions from actually submitting
+        document.addEventListener('submit', function(e) {
+            if (currentModal && currentModal.contains(e.target)) {
+                // Form submission is handled by individual modal logic
+                // This is just a safety net
+            }
+        });
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeLeadManagement);
+    } else {
+        initializeLeadManagement();
+    }
+
+})();
+</script>
+
+</body>
+</html>

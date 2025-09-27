@@ -47,6 +47,15 @@ export default function Navbar() {
                   Dashboard
                 </Button>
               </Link>
+              <Link href="/leads">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-gray-600 hover:bg-gray-100"
+                >
+                  Leads
+                </Button>
+              </Link>
               <Link href="/campaigns">
                 <Button
                   variant="ghost"
